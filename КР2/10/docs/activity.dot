@@ -1,0 +1,27 @@
+digraph Scheme {
+graph [bgcolor="white", rankdir=TB, nodesep=0.16, ranksep=0.23, pad=0.1];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=15, color="#35618b", fontcolor="#123653", fillcolor="#eef6fc", margin="0.11,0.07"];
+edge [fontname="Arial", fontsize=13, color="#3f617a", arrowsize=0.7];
+
+n0 [label="Начало" shape=oval fillcolor="#d9efe8"];
+ne [label="Конец" shape=oval fillcolor="#d9efe8"];
+n1 [label="Проверить тип, км ≥ 0,\nвес > 0 и сумму ≥ 0" ];
+n2 [label="Запрос верен?" shape=diamond height=0.25 margin=0.02 fillcolor="#fff0cf" color="#946f28"];
+n3 [label="Выбрать политику по типу" ];
+n4 [label="Стандарт ≤ 20 кг, груз ≤ 35 кг,\nэкспресс ≤ 5 кг и ≤ 15 км,\nсамовывоз без лимита" ];
+n5 [label="supports вернул\ntrue?" shape=diamond height=0.25 margin=0.02 fillcolor="#fff0cf" color="#946f28"];
+n6 [label="Вызвать calculateCost" ];
+n7 [label="Вывести стоимость" ];
+n8 [label="Сообщить причину отказа" fillcolor="#ffebe4" color="#a7492f"];
+n0 -> n1 [label=""];
+n1 -> n2 [label=""];
+n2 -> n3 [label="да"];
+n3 -> n4 [label=""];
+n4 -> n5 [label=""];
+n2 -> n8 [label="нет"];
+n8 -> ne [label=""];
+n5 -> n8 [label="нет"];
+n5 -> n6 [label="да"];
+n6 -> n7 [label=""];
+n7 -> ne [label=""];
+}

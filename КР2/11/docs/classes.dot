@@ -1,0 +1,25 @@
+digraph Scheme {
+graph [bgcolor="white", rankdir=TB, nodesep=0.16, ranksep=0.23, pad=0.1];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=15, color="#35618b", fontcolor="#123653", fillcolor="#eef6fc", margin="0.11,0.07"];
+edge [fontname="Arial", fontsize=13, color="#3f617a", arrowsize=0.7];
+
+node [shape=record style=filled];
+n0 [label="{ClientImporter|+ importFile(Path)}"];
+n1 [label="{ClientCsvParser|+ parse()}"];
+n2 [label="{ClientValidator|+ validate()}"];
+n3 [label="{ClientDraft|inn, name, email}"];
+n4 [label="{ClientRepository|+ save(), findByInn()}"];
+n5 [label="{Client|inn, name, email}"];
+n6 [label="{ImportResult|+ addAccepted()\n+ addError()}"];
+n7 [label="{ImportError|lineNumber, message}"];
+n0 -> n1 [dir=back arrowtail=diamond label="1"];
+n0 -> n2 [dir=back arrowtail=diamond label="1"];
+n1 -> n3 [style=dashed arrowhead=vee label=""];
+n2 -> n3 [style=dashed arrowhead=vee label=""];
+n0 -> n4 [arrowhead=none label="1"];
+n4 -> n5 [arrowhead=none label="0..*"];
+n0 -> n6 [style=dashed arrowhead=vee label=""];
+n6 -> n7 [dir=back arrowtail=diamond label="0..*"];
+n1 -> n4 [style=invis label=""];
+n2 -> n6 [style=invis label=""];
+}
